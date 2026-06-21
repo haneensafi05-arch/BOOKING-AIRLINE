@@ -1,0 +1,178 @@
+/* ===========================================================
+   SKY LINE — صفحة الحجز
+=========================================================== */
+
+.booking-header {
+  background: var(--night-800);
+  padding: var(--space-5) 0;
+}
+
+/* ---------- مؤشر الخطوات ---------- */
+.steps-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: rgba(255,255,255,0.45);
+  font-size: 13px;
+  font-weight: 700;
+}
+.step-item .num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+.step-item.active { color: #fff; }
+.step-item.active .num { background: var(--gold-500); border-color: var(--gold-500); color: var(--night-900); }
+.step-item.done .num { background: var(--success-600); border-color: var(--success-600); color: #fff; }
+.step-divider { width: 32px; height: 1px; background: rgba(255,255,255,0.2); }
+
+.booking-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: var(--space-6);
+  padding: var(--space-7) 0;
+  align-items: start;
+}
+
+/* ---------- خريطة المقاعد ---------- */
+.seatmap-card { padding: var(--space-6); }
+.seatmap-legend {
+  display: flex;
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+}
+.legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--night-700); }
+.legend-swatch { width: 22px; height: 22px; border-radius: 6px; }
+.legend-swatch.available { background: #fff; border: 1.5px solid #c9c3b3; }
+.legend-swatch.selected { background: var(--gold-500); }
+.legend-swatch.occupied { background: #e1ddd2; }
+.legend-swatch.business { background: var(--sky-400); }
+
+.cabin {
+  max-width: 420px;
+  margin: 0 auto;
+  background: var(--cream-100);
+  border-radius: 28px 28px 14px 14px;
+  padding: var(--space-6) var(--space-5) var(--space-7);
+  position: relative;
+}
+.cabin-nose {
+  text-align: center;
+  font-size: 11px;
+  color: #9a9488;
+  font-family: var(--font-mono);
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-5);
+}
+.seat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 24px repeat(3, 1fr);
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.row-num {
+  font-size: 10.5px;
+  color: #b5b0a3;
+  text-align: center;
+  font-family: var(--font-mono);
+}
+.seat {
+  aspect-ratio: 1;
+  border-radius: 7px;
+  border: 1.5px solid #c9c3b3;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--night-700);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.seat:hover:not(.occupied) { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.seat.business { background: rgba(91,143,185,0.18); border-color: var(--sky-400); color: var(--sky-400); }
+.seat.selected { background: var(--gold-500); border-color: var(--gold-500); color: var(--night-900); }
+.seat.occupied { background: #e1ddd2; border-color: #e1ddd2; color: #b5b0a3; cursor: not-allowed; }
+.aisle-gap { width: 24px; }
+
+.cabin-divider {
+  text-align: center;
+  font-size: 10px;
+  color: #b5b0a3;
+  margin: var(--space-3) 0;
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+/* ---------- بيانات المسافر ---------- */
+.passenger-card { padding: var(--space-6); margin-top: var(--space-5); }
+.passenger-card h3 { margin-bottom: var(--space-5); font-size: 18px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+
+/* ---------- ملخص الحجز ---------- */
+.summary-card {
+  position: sticky;
+  top: 88px;
+  padding: var(--space-6);
+}
+.summary-card h3 { font-size: 16px; margin-bottom: var(--space-4); }
+.summary-route {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px dashed #e1ddd2;
+}
+.summary-route .city { font-weight: 800; font-size: 16px; color: var(--night-800); }
+.summary-route .arrow { color: var(--gold-500); }
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  color: var(--night-700);
+  margin-bottom: var(--space-3);
+}
+.summary-line .v { font-weight: 700; }
+.summary-seats-list { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--space-3) 0; }
+.seat-chip {
+  background: rgba(201,162,75,0.15);
+  color: var(--gold-500);
+  font-weight: 700;
+  font-size: 12.5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--space-4);
+  margin-top: var(--space-4);
+  border-top: 1.5px solid var(--night-800);
+}
+.summary-total .label { font-weight: 700; color: var(--night-800); }
+.summary-total .amount { font-family: var(--font-display); font-size: 24px; font-weight: 800; color: var(--night-800); }
+
+@media (max-width: 980px) {
+  .booking-layout { grid-template-columns: 1fr; }
+  .summary-card { position: static; }
+  .form-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .step-item span:not(.num) { display: none; }
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إتمام الحجز — Sky Line</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/booking.css">
+</head>
+<body>
+
+<div class="booking-header">
+  <div class="container">
+    <div class="steps-bar">
+      <div class="step-item active" id="step1"><span class="num">1</span><span>اختيار المقعد</span></div>
+      <div class="step-divider"></div>
+      <div class="step-item" id="step2"><span class="num">2</span><span>بيانات المسافر</span></div>
+      <div class="step-divider"></div>
+      <div class="step-item" id="step3"><span class="num">3</span><span>المراجعة والدفع</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="booking-layout">
+    <main>
+      <!-- خريطة المقاعد -->
+      <div class="card seatmap-card" id="seatmapSection">
+        <h3 style="margin-bottom: 6px;">اختر مقعدك</h3>
+        <p style="color:#8a8f9a; font-size: 13.5px; margin-bottom: var(--space-5);">اضغط على أي مقعد متاح لاختياره. يمكنك اختيار مقعد واحد لهذا الحجز.</p>
+
+        <div class="seatmap-legend">
+          <div class="legend-item"><span class="legend-swatch available"></span> متاح (اقتصادي)</div>
+          <div class="legend-item"><span class="legend-swatch business"></span> متاح (رجال أعمال)</div>
+          <div class="legend-item"><span class="legend-swatch selected"></span> تم اختياره</div>
+          <div class="legend-item"><span class="legend-swatch occupied"></span> محجوز</div>
+        </div>
+
+        <div class="cabin">
+          <div class="cabin-nose">✈ مقدمة الطائرة</div>
+          <div id="seatMapContainer"></div>
+        </div>
+      </div>
+
+      <!-- بيانات المسافر -->
+      <div class="card passenger-card" id="passengerSection">
+        <h3>بيانات المسافر</h3>
+        <form id="passengerForm" novalidate>
+          <div class="form-row">
+            <div class="field" id="fnameField">
+              <label for="fname">الاسم الأول</label>
+              <input type="text" class="input" id="fname" required>
+              <div class="field-error">مطلوب</div>
+            </div>
+            <div class="field" id="lnameField">
+              <label for="lname">اسم العائلة</label>
+              <input type="text" class="input" id="lname" required>
+              <div class="field-error">مطلوب</div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field" id="passportField">
+              <label for="passport">رقم جواز السفر</label>
+              <input type="text" class="input" id="passport" placeholder="مثال: A12345678" required>
+              <div class="field-error">رجاءً أدخل رقم جواز سفر صحيح</div>
+            </div>
+            <div class="field" id="dobField">
+              <label for="dob">تاريخ الميلاد</label>
+              <input type="date" class="input" id="dob" required>
+              <div class="field-error">مطلوب</div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field" id="emailField">
+              <label for="pEmail">البريد الإلكتروني</label>
+              <input type="email" class="input" id="pEmail" required>
+              <div class="field-error">رجاءً أدخل بريد إلكتروني صحيح</div>
+            </div>
+            <div class="field" id="phoneField">
+              <label for="phone">رقم الهاتف</label>
+              <input type="tel" class="input" id="phone" placeholder="07xxxxxxxx" required>
+              <div class="field-error">رجاءً أدخل رقم هاتف صحيح</div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- ملخص الحجز -->
+    <aside class="card summary-card">
+      <h3>ملخص الحجز</h3>
+      <div class="summary-route">
+        <div class="city" id="sumFrom">—</div>
+        <span class="arrow">✈</span>
+        <div class="city" id="sumTo">—</div>
+      </div>
+      <div class="summary-line"><span>الرحلة</span><span class="v" id="sumFlightId">—</span></div>
+      <div class="summary-line"><span>التاريخ</span><span class="v" id="sumDate">—</span></div>
+      <div class="summary-line"><span>وقت المغادرة</span><span class="v" id="sumTime">—</span></div>
+      <div class="summary-line"><span>الدرجة</span><span class="v" id="sumClass">—</span></div>
+      <div class="summary-line"><span>المقعد المختار</span></div>
+      <div class="summary-seats-list" id="sumSeats">
+        <span style="color:#b5b0a3; font-size:13px;">لم يتم الاختيار بعد</span>
+      </div>
+      <div class="summary-total">
+        <span class="label">الإجمالي</span>
+        <span class="amount" id="sumTotal">$0</span>
+      </div>
+      <button class="btn btn-primary btn-block" id="confirmBookingBtn" style="margin-top: var(--space-5);" disabled>
+        تأكيد الحجز والدفع
+      </button>
+    </aside>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/common.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

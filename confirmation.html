@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تم تأكيد حجزك — Sky Line</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/confirmation.css">
+</head>
+<body>
+
+<div class="confirm-header">
+  <div class="container">
+    <div class="confirm-check">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h1>تم تأكيد حجزك بنجاح! 🎉</h1>
+    <p>تذكرتك جاهزة — تقدر تحملها أو تطبعها من تحت</p>
+    <div class="confirm-ref" id="refDisplay">SL-XXXXXX</div>
+  </div>
+</div>
+
+<div class="pass-wrap">
+  <div class="boarding-pass" id="boardingPass">
+    <div class="bp-top">
+      <div class="bp-top-inner">
+        <div class="bp-airline-row">
+          <span class="airline-name" id="bpAirline">Sky Line Airways</span>
+          <span class="class-badge" id="bpClass">اقتصادية</span>
+        </div>
+        <div class="bp-route">
+          <div class="city-block">
+            <div class="code" id="bpFromCode">—</div>
+            <div class="city" id="bpFromCity">—</div>
+          </div>
+          <div class="plane-divider"><span>✈</span></div>
+          <div class="city-block">
+            <div class="code" id="bpToCode">—</div>
+            <div class="city" id="bpToCity">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bp-fields">
+      <div class="bp-field span2">
+        <div class="l">اسم المسافر</div>
+        <div class="v" id="bpPassenger">—</div>
+      </div>
+      <div class="bp-field">
+        <div class="l">المقعد</div>
+        <div class="v" id="bpSeat">—</div>
+      </div>
+      <div class="bp-field">
+        <div class="l">رقم الرحلة</div>
+        <div class="v" id="bpFlightId">—</div>
+      </div>
+      <div class="bp-field">
+        <div class="l">التاريخ</div>
+        <div class="v" id="bpDate">—</div>
+      </div>
+      <div class="bp-field">
+        <div class="l">وقت الصعود</div>
+        <div class="v" id="bpBoardingTime">—</div>
+      </div>
+    </div>
+
+    <div class="bp-perf">
+      <div class="hole-left"></div>
+      <div class="perf-line"></div>
+      <div class="hole-right"></div>
+    </div>
+
+    <div class="bp-bottom">
+      <div class="bp-barcode" id="bpBarcode"></div>
+      <div class="bp-ref-code">
+        <div class="l">رقم الحجز</div>
+        <div class="v" id="bpRef">SL-XXXXXX</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pass-actions">
+    <button class="btn btn-dark btn-block" id="printBtn">
+      🖨️ طباعة التذكرة
+    </button>
+    <a href="my-bookings.html" class="btn btn-outline-dark btn-block">عرض كل حجوزاتي</a>
+  </div>
+</div>
+
+<div class="next-steps card">
+  <h3>الخطوات الجاية</h3>
+  <div class="next-step-item">
+    <div class="icon-num">1</div>
+    <div>
+      <div class="t">وصل المطار بدري</div>
+      <div class="d">ننصحك توصل قبل موعد الإقلاع بـ 3 ساعات للرحلات الدولية.</div>
+    </div>
+  </div>
+  <div class="next-step-item">
+    <div class="icon-num">2</div>
+    <div>
+      <div class="t">جهّز جواز سفرك</div>
+      <div class="d">تأكد إنه جواز السفر ساري المفعول لمدة 6 أشهر على الأقل من تاريخ السفر.</div>
+    </div>
+  </div>
+  <div class="next-step-item">
+    <div class="icon-num">3</div>
+    <div>
+      <div class="t">تابع بوابة الصعود</div>
+      <div class="d">رقم البوابة بينعرض على شاشات المطار قبل الإقلاع بساعتين تقريباً.</div>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/common.js"></script>
+<script src="js/confirmation.js"></script>
+</body>
+</html>

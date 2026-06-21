@@ -1,0 +1,436 @@
+/* ===========================================================
+   SKY LINE — نظام التصميم الأساسي (Design Tokens)
+   هوية بصرية: سماء الليل + ذهب نحاسي + إحساس بطاقة صعود الطائرة
+=========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* --- الألوان --- */
+  --night-900: #081226;
+  --night-800: #0B1D3A;
+  --night-700: #12294f;
+  --night-600: #1c3a66;
+  --sky-400: #5B8FB9;
+  --sky-300: #8fb6d6;
+  --gold-500: #C9A24B;
+  --gold-400: #ddb968;
+  --gold-300: #ecd49a;
+  --cream-50: #F7F5F0;
+  --cream-100: #efeae0;
+  --ink-900: #15171c;
+  --success-600: #2e8b57;
+  --success-100: #e3f5ec;
+  --danger-600: #c0392b;
+  --danger-100: #fbe9e7;
+  --warn-600: #b8860b;
+  --warn-100: #faf1dc;
+
+  /* --- الخطوط --- */
+  --font-display: 'Poppins', 'Cairo', sans-serif;
+  --font-body: 'Cairo', 'Poppins', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* --- المسافات --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* --- الانحناءات والظلال --- */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 2px 8px rgba(8, 18, 38, 0.08);
+  --shadow-md: 0 8px 24px rgba(8, 18, 38, 0.12);
+  --shadow-lg: 0 20px 48px rgba(8, 18, 38, 0.18);
+  --shadow-gold: 0 8px 28px rgba(201, 162, 75, 0.25);
+
+  --container-w: 1180px;
+}
+
+/* ===========================================================
+   إعادة الضبط الأساسية
+=========================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--cream-50);
+  color: var(--ink-900);
+  direction: rtl;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+input, select, textarea { font-family: inherit; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.container {
+  max-width: var(--container-w);
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin: 0;
+  color: var(--night-800);
+  letter-spacing: -0.01em;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-500);
+  font-weight: 600;
+}
+
+/* ===========================================================
+   شريط الطيران المتحرك (خلفية زخرفية خفيفة)
+=========================================================== */
+.flight-path-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.flight-path-bg svg { width: 100%; height: 100%; }
+.flight-path-bg .dash {
+  stroke-dasharray: 6 10;
+  animation: dash-move 30s linear infinite;
+}
+@keyframes dash-move {
+  to { stroke-dashoffset: -400; }
+}
+
+/* ===========================================================
+   شريط التنقل
+=========================================================== */
+.navbar {
+  background: var(--night-800);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(201, 162, 75, 0.25);
+}
+.navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 21px;
+  color: var(--cream-50);
+}
+.brand .brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--night-900);
+  flex-shrink: 0;
+}
+.brand .brand-mark svg { width: 20px; height: 20px; }
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--sky-300);
+  font-weight: 500;
+  display: block;
+  margin-top: -2px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+.nav-links a {
+  color: var(--cream-100);
+  font-size: 14.5px;
+  font-weight: 600;
+  opacity: 0.82;
+  transition: opacity 0.2s;
+  position: relative;
+  padding: var(--space-2) 0;
+}
+.nav-links a:hover, .nav-links a.active { opacity: 1; }
+.nav-links a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--gold-500);
+  border-radius: var(--radius-pill);
+}
+
+.nav-actions { display: flex; align-items: center; gap: var(--space-3); }
+.nav-user-chip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 6px 14px 6px 6px;
+  border-radius: var(--radius-pill);
+  color: var(--cream-50);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.nav-user-chip .avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--sky-400);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--night-900);
+}
+
+/* ===========================================================
+   الأزرار
+=========================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 13px 26px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 14.5px;
+  border: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  white-space: nowrap;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+  color: var(--night-900);
+  box-shadow: var(--shadow-gold);
+}
+.btn-primary:hover { box-shadow: 0 10px 32px rgba(201, 162, 75, 0.38); transform: translateY(-1px); }
+.btn-dark {
+  background: var(--night-800);
+  color: var(--cream-50);
+}
+.btn-dark:hover { background: var(--night-700); }
+.btn-outline {
+  background: transparent;
+  color: var(--cream-50);
+  border: 1.5px solid rgba(255,255,255,0.3);
+}
+.btn-outline:hover { border-color: var(--gold-500); color: var(--gold-300); }
+.btn-outline-dark {
+  background: transparent;
+  color: var(--night-800);
+  border: 1.5px solid var(--night-800);
+}
+.btn-outline-dark:hover { background: var(--night-800); color: var(--cream-50); }
+.btn-ghost {
+  background: transparent;
+  color: var(--night-700);
+}
+.btn-ghost:hover { background: rgba(11, 29, 58, 0.06); }
+.btn-danger {
+  background: var(--danger-100);
+  color: var(--danger-600);
+}
+.btn-danger:hover { background: #f6d5d0; }
+.btn-block { width: 100%; }
+.btn-sm { padding: 9px 18px; font-size: 13px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+
+/* ===========================================================
+   الحقول والنماذج
+=========================================================== */
+.field { margin-bottom: var(--space-5); }
+.field label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--night-700);
+  margin-bottom: var(--space-2);
+}
+.field-hint {
+  font-size: 12.5px;
+  color: #8a8f9a;
+  margin-top: var(--space-1);
+}
+.field-error {
+  font-size: 12.5px;
+  color: var(--danger-600);
+  margin-top: var(--space-1);
+  font-weight: 600;
+  display: none;
+}
+.field.has-error .field-error { display: block; }
+.field.has-error input, .field.has-error select { border-color: var(--danger-600) !important; }
+
+.input, select.input {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid #e1ddd2;
+  background: #fff;
+  font-size: 14.5px;
+  color: var(--ink-900);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  appearance: none;
+}
+.input:focus {
+  outline: none;
+  border-color: var(--sky-400);
+  box-shadow: 0 0 0 4px rgba(91, 143, 185, 0.14);
+}
+.select-wrap { position: relative; }
+.select-wrap::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid #8a8f9a;
+  border-bottom: 2px solid #8a8f9a;
+  transform: translateY(-65%) rotate(45deg);
+  pointer-events: none;
+}
+
+/* ===========================================================
+   البطاقات العامة
+=========================================================== */
+.card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-6);
+}
+.card-sm-pad { padding: var(--space-5); }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+}
+.badge-success { background: var(--success-100); color: var(--success-600); }
+.badge-warn { background: var(--warn-100); color: var(--warn-600); }
+.badge-danger { background: var(--danger-100); color: var(--danger-600); }
+.badge-gold { background: rgba(201,162,75,0.15); color: var(--gold-500); }
+.badge-night { background: rgba(11,29,58,0.08); color: var(--night-700); }
+
+/* ===========================================================
+   حالة فارغة / Empty state
+=========================================================== */
+.empty-state {
+  text-align: center;
+  padding: var(--space-8) var(--space-5);
+  color: var(--night-700);
+}
+.empty-state svg { width: 64px; height: 64px; color: var(--sky-300); margin: 0 auto var(--space-4); }
+.empty-state h3 { margin-bottom: var(--space-2); }
+.empty-state p { color: #8a8f9a; max-width: 360px; margin: 0 auto var(--space-5); }
+
+/* ===========================================================
+   التذييل
+=========================================================== */
+.footer {
+  background: var(--night-900);
+  color: rgba(255,255,255,0.55);
+  padding: var(--space-7) 0 var(--space-5);
+  margin-top: var(--space-9);
+  font-size: 13.5px;
+}
+.footer .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: var(--space-5);
+}
+.footer-brand { color: var(--cream-100); font-weight: 700; font-family: var(--font-display); }
+
+/* ===========================================================
+   Toast / تنبيهات سريعة
+=========================================================== */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: var(--night-800);
+  color: #fff;
+  padding: 16px 22px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  font-weight: 600;
+  font-size: 14px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  max-width: 360px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.toast-success { background: var(--success-600); }
+.toast.toast-error { background: var(--danger-600); }
+
+/* ===========================================================
+   استجابة للموبايل
+=========================================================== */
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .container { padding: 0 var(--space-4); }
+}

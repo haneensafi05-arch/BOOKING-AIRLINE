@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نتائج البحث — Sky Line</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/results.css">
+</head>
+<body>
+
+<div class="results-header">
+  <div class="container">
+    <div class="route-line">
+      <span id="fromCity">—</span>
+      <span class="plane-icon">✈</span>
+      <span id="toCity">—</span>
+    </div>
+    <div class="meta" id="searchMeta">—</div>
+    <button class="btn btn-outline btn-sm edit-search-btn" id="editSearchBtn">تعديل البحث</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="results-layout">
+    <aside class="filters-box">
+      <h3>تصفية النتائج</h3>
+
+      <div class="filter-group">
+        <div class="fg-title">السعر الأقصى</div>
+        <input type="range" id="priceFilter" min="50" max="1000" step="10" value="1000">
+        <div class="price-range-display">
+          <span>$50</span>
+          <span id="priceValue">$1000</span>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="fg-title">عدد التوقفات</div>
+        <label class="filter-option"><input type="checkbox" class="stops-filter" value="0" checked> رحلة مباشرة</label>
+        <label class="filter-option"><input type="checkbox" class="stops-filter" value="1" checked> توقف واحد</label>
+      </div>
+
+      <div class="filter-group">
+        <div class="fg-title">شركة الطيران</div>
+        <div id="airlineFilters"></div>
+      </div>
+    </aside>
+
+    <main>
+      <div class="sort-bar">
+        <div class="results-count" id="resultsCount">0 رحلة متاحة</div>
+        <div class="select-wrap">
+          <select class="input sort-select" id="sortSelect">
+            <option value="price-asc">الأرخص أولاً</option>
+            <option value="price-desc">الأغلى أولاً</option>
+            <option value="duration-asc">الأقصر مدة</option>
+            <option value="time-asc">وقت المغادرة</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="flightsList"></div>
+      <div id="emptyState" style="display:none;" class="empty-state card">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2.5 1.8V22l3.5-1 3.5 1v-1.2L13 19v-5.5l8 2.5z" stroke="currentColor" stroke-width="1.5"/></svg>
+        <h3>ما في رحلات مطابقة</h3>
+        <p>جرّب تغيّر الفلاتر أو تبحث بتاريخ مختلف، ممكن نلاقيلك رحلة مناسبة أكتر.</p>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/common.js"></script>
+<script src="js/search.js"></script>
+</body>
+</html>

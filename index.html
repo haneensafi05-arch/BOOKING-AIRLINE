@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sky Line — احجز رحلتك القادمة</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+<section class="hero">
+  <div class="flight-path-bg">
+    <svg viewBox="0 0 1200 600" preserveAspectRatio="none">
+      <path class="dash" d="M -50 450 Q 300 350 600 400 T 1250 250" stroke="rgba(201,162,75,0.25)" stroke-width="1.5" fill="none"/>
+      <path class="dash" d="M -50 200 Q 350 100 700 180 T 1250 80" stroke="rgba(91,143,185,0.2)" stroke-width="1.5" fill="none"/>
+    </svg>
+  </div>
+  <div class="container">
+    <div class="hero-copy">
+      <div class="hero-eyebrow">رحلات يومية إلى 10+ وجهة</div>
+      <h1>سافر بثقة، واحجز <em>تذكرتك</em> بثلاث دقائق بس</h1>
+      <p class="lead">قارن بين الرحلات والأسعار، اختر مقعدك بنفسك، واحصل على تذكرتك فوراً — كل شي بمكان واحد وبدون تعقيد.</p>
+      <a href="#searchPanel" class="btn btn-primary">ابحث عن رحلة الآن</a>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num">10+</div>
+          <div class="label">وجهة حول العالم</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">4</div>
+          <div class="label">شركات طيران شريكة</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">24/7</div>
+          <div class="label">حجز متاح دائماً</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="boarding-mini">
+        <div class="boarding-mini-badge">تم تأكيد الحجز ✓</div>
+        <div class="boarding-mini-top">
+          <div>
+            <div class="bm-route">AMM <span class="arrow">✈</span> DXB</div>
+            <div class="bm-sub">SKY LINE AIRWAYS — SL101</div>
+          </div>
+        </div>
+        <div class="boarding-mini-body">
+          <div class="bm-field"><div class="l">المسافر</div><div class="v">Haneen M.</div></div>
+          <div class="bm-field"><div class="l">المقعد</div><div class="v">14C</div></div>
+          <div class="bm-field"><div class="l">البوابة</div><div class="v">B12</div></div>
+          <div class="bm-field"><div class="l">الصعود</div><div class="v">08:00 ص</div></div>
+        </div>
+        <div class="boarding-mini-perf"><div class="line"></div><div class="hole"></div><div class="hole"></div><div class="line"></div></div>
+        <div class="boarding-mini-barcode">
+          <div class="bars">
+            <span style="height:60%"></span><span style="height:100%"></span><span style="height:40%"></span>
+            <span style="height:80%"></span><span style="height:55%"></span><span style="height:90%"></span>
+            <span style="height:30%"></span><span style="height:70%"></span><span style="height:100%"></span>
+            <span style="height:45%"></span><span style="height:65%"></span><span style="height:85%"></span>
+          </div>
+          <span style="font-family: var(--font-mono); font-size:11px; color:#9a9488;">SL-7XK29Q</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="search-panel" id="searchPanel">
+    <form id="searchForm" class="search-grid">
+      <div class="from-to-wrap" style="grid-column: span 2;">
+        <div class="field">
+          <label for="fromInput">من</label>
+          <div class="select-wrap">
+            <select class="input" id="fromInput" required></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="toInput">إلى</label>
+          <div class="select-wrap">
+            <select class="input" id="toInput" required></select>
+          </div>
+        </div>
+        <button type="button" class="swap-btn" id="swapBtn" title="تبديل الوجهتين" aria-label="تبديل الوجهتين">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 7h13l-3.5-3.5M17 17H4l3.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="field">
+        <label for="dateInput">تاريخ السفر</label>
+        <input type="date" class="input" id="dateInput" required>
+      </div>
+      <div class="field">
+        <label for="classInput">الدرجة</label>
+        <div class="select-wrap">
+          <select class="input" id="classInput">
+            <option value="economy">اقتصادية</option>
+            <option value="business">رجال أعمال</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">ابحث عن رحلات</button>
+    </form>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>وجهات تستاهل تزورها</h2>
+        <p>من المدن القريبة لأبعد العواصم — اختر وجهتك القادمة وخلّينا نوصّلك.</p>
+      </div>
+    </div>
+    <div class="dest-grid" id="destGrid"></div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--cream-100); padding-top:var(--space-8); padding-bottom: var(--space-9);">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>ليش تحجز معنا؟</h2>
+        <p>تجربة حجز مصممة لتكون واضحة وسريعة من أول خطوة لآخر تذكرة.</p>
+      </div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>أسعار واضحة من البداية</h3>
+        <p>بدون رسوم مخفية — السعر يلي تشوفه هو السعر يلي تدفعه.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>اختيار المقعد بنفسك</h3>
+        <p>خريطة مقاعد تفاعلية تخليك تختار مكانك المفضل بالطائرة.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>تأكيد فوري</h3>
+        <p>احصل على تذكرتك ورقم الحجز فور إتمام الدفع، بدون انتظار.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/common.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

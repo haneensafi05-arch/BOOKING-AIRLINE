@@ -1,0 +1,172 @@
+/* ===========================================================
+   SKY LINE — لوحة تحكم الأدمن
+=========================================================== */
+
+.admin-shell {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: calc(100vh - 72px);
+}
+
+.admin-sidebar {
+  background: var(--night-900);
+  padding: var(--space-6) var(--space-4);
+  border-left: 1px solid rgba(255,255,255,0.06);
+}
+.admin-sidebar .as-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.1em;
+  padding: 0 var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 12px var(--space-3);
+  border-radius: var(--radius-sm);
+  color: rgba(255,255,255,0.65);
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 4px;
+  transition: background 0.15s, color 0.15s;
+}
+.admin-nav-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+.admin-nav-link:hover { background: rgba(255,255,255,0.05); color: #fff; }
+.admin-nav-link.active { background: var(--gold-500); color: var(--night-900); }
+
+.admin-main { padding: var(--space-6) var(--space-7); background: var(--cream-50); }
+.admin-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-6);
+}
+.admin-top h1 { font-size: 24px; }
+.admin-top p { color: #8a8f9a; font-size: 13.5px; margin-top: 4px; }
+
+/* ---------- بطاقات إحصائيات ---------- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+.stat-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+}
+.stat-card .stat-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-4);
+}
+.stat-card .stat-icon svg { width: 18px; height: 18px; }
+.stat-icon.gold { background: rgba(201,162,75,0.15); color: var(--gold-500); }
+.stat-icon.sky { background: rgba(91,143,185,0.15); color: var(--sky-400); }
+.stat-icon.success { background: var(--success-100); color: var(--success-600); }
+.stat-icon.night { background: rgba(11,29,58,0.08); color: var(--night-700); }
+.stat-card .stat-val { font-family: var(--font-display); font-size: 26px; font-weight: 800; color: var(--night-800); }
+.stat-card .stat-label { font-size: 12.5px; color: #8a8f9a; margin-top: 2px; }
+
+/* ---------- جداول ---------- */
+.table-card { background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
+.table-card-head {
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid #ece7da;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.table-card-head h3 { font-size: 16px; }
+
+table.data-table { width: 100%; border-collapse: collapse; }
+table.data-table th {
+  text-align: right;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #8a8f9a;
+  font-weight: 700;
+  padding: var(--space-3) var(--space-6);
+  background: var(--cream-100);
+}
+table.data-table td {
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid #f2efe6;
+  font-size: 14px;
+  color: var(--night-800);
+}
+table.data-table tr:last-child td { border-bottom: none; }
+table.data-table tr:hover td { background: #fbfaf7; }
+.table-actions { display: flex; gap: var(--space-2); }
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #ece7da;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--night-700);
+}
+.icon-btn:hover { background: var(--cream-100); }
+.icon-btn svg { width: 15px; height: 15px; }
+.icon-btn.danger:hover { background: var(--danger-100); color: var(--danger-600); }
+
+/* ---------- نموذج إضافة/تعديل رحلة (Modal) ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8,18,38,0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: var(--space-5);
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 560px;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+}
+.modal-head {
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid #ece7da;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.modal-head h3 { font-size: 17px; }
+.modal-close { background: none; border: none; font-size: 22px; color: #8a8f9a; line-height: 1; }
+.modal-body { padding: var(--space-6); }
+.modal-foot {
+  padding: var(--space-5) var(--space-6);
+  border-top: 1px solid #ece7da;
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+@media (max-width: 980px) {
+  .admin-shell { grid-template-columns: 1fr; }
+  .admin-sidebar { display: flex; overflow-x: auto; gap: 4px; padding: var(--space-3); }
+  .admin-sidebar .as-label { display: none; }
+  .admin-nav-link { white-space: nowrap; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  table.data-table { display: block; overflow-x: auto; }
+}
